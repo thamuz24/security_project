@@ -32,6 +32,8 @@ public class User {
   @Size(max = 120)
   private String password;
 
+  private Boolean enabled;
+
   @ManyToMany(fetch = FetchType.LAZY)
   @JoinTable(  name = "user_roles", 
         joinColumns = @JoinColumn(name = "user_id"), 
@@ -45,6 +47,7 @@ public class User {
     this.username = username;
     this.email = email;
     this.password = password;
+    this.enabled = true;
   }
 
   public Long getId() {
@@ -86,4 +89,6 @@ public class User {
   public void setRoles(Set<Role> roles) {
     this.roles = roles;
   }
+  public Boolean isEnabled() {return enabled;}
+  public void setEnabled(Boolean enabled) {this.enabled = enabled;}
 }
